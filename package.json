@@ -24,7 +24,7 @@
     "webextension"
   ],
   "scripts": {
-    "test": "node --test \"test/*.test.js\"",
+    "test": "bun test --parallel test",
     "test:dist": "node tools/build.mjs && POPUP_DIR=dist/$npm_package_name-$npm_package_version/popup node --test test/popup.test.js",
     "lint": "bun lint && bun fmt --check",
     "lint:fix": "bun lint --fix && bun fmt",
