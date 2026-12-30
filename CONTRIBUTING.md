@@ -16,13 +16,13 @@ for release. Load `src/` unpacked as described in the [README](README.md#install
 ```
 bun install           # dev tools: jsdom, esbuild, fflate, ESLint, Prettier
 bun test              # unit tests, plus the popup's DOM tests in jsdom
-bun run lint          # ESLint, then Prettier in check mode
+bun run lint          # bun lint, then bun fmt in check mode
 bun run test:dist     # builds dist/ and reruns the DOM tests on the minified popup
 ```
 
 `bun run lint:fix` applies every automatic fix and `bun run format` only
-reformats. Prettier owns the layout (`.prettierrc.json`: 120 columns, double
-quotes); ESLint (`eslint.config.mjs`) checks the code and leaves layout alone.
+reformats. `bun fmt` owns the layout (`.prettierrc.json`: 120 columns, double
+quotes); `bun lint` (`eslint.config.mjs`) checks the code and leaves layout alone.
 
 Before opening a pull request, run all three checks and try the change in a
 browser. A change to the cookie logic is worth checking against a real page:

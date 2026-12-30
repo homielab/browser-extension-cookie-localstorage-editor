@@ -26,9 +26,9 @@
   "scripts": {
     "test": "node --test \"test/*.test.js\"",
     "test:dist": "node tools/build.mjs && POPUP_DIR=dist/$npm_package_name-$npm_package_version/popup node --test test/popup.test.js",
-    "lint": "eslint . && prettier --check .",
-    "lint:fix": "eslint --fix . && prettier --write .",
-    "format": "prettier --write .",
+    "lint": "bun lint && bun fmt --check",
+    "lint:fix": "bun lint --fix && bun fmt",
+    "format": "bun fmt",
     "build": "node tools/build.mjs",
     "icons": "python3 tools/make-icons.py",
     "screenshots": "python3 tools/make-screenshots.py"
@@ -40,7 +40,6 @@
     "eslint-config-prettier": "^10.1.8",
     "fflate": "^0.8.3",
     "globals": "^17.13.0",
-    "jsdom": "^26.1.0",
-    "prettier": "^3.9.10"
+    "jsdom": "^26.1.0"
   }
 }
